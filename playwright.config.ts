@@ -11,7 +11,12 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    // Safari's engine on an iPhone viewport with touch: catches WebKit-only
+    // layout and JS bugs.
+    { name: "mobile-safari", use: { ...devices["iPhone 15"] } },
+  ],
   webServer: {
     command:
       "docker build -t gastar-app-landing:e2e . && docker run --rm -p 4173:80 gastar-app-landing:e2e",
