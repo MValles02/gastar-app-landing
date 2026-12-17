@@ -15,6 +15,18 @@ test("app links point to web.gastar.app", async ({ page }) => {
   await expect(login).toHaveAttribute("href", /^https:\/\/web\.gastar\.app\//);
 });
 
+test("every page includes the shared nav and footer", async ({
+  page,
+  request,
+}) => {
+  for (const path of ["/", "/privacidad/", "/terminos/"]) {
+    await page.goto(path);
+    await expect(page.locator("header.nav")).toHaveCount(1);
+    await expect(page.locator("footer.foot")).toHaveCount(1);
+  }
+  expect((await request.get("/partials/nav.html")).status()).toBe(404);
+});
+
 test("every asset referenced by index.html returns 200", async ({
   page,
   request,
