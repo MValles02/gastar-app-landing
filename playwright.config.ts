@@ -12,7 +12,16 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // CI sets it to the runner's preinstalled Chrome: no browser download.
+        launchOptions: process.env.CHROMIUM_PATH
+          ? { executablePath: process.env.CHROMIUM_PATH }
+          : {},
+      },
+    },
     // Safari's engine on an iPhone viewport with touch: catches WebKit-only
     // layout and JS bugs.
     { name: "mobile-safari", use: { ...devices["iPhone 15"] } },
