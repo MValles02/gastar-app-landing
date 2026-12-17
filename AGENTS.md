@@ -1,6 +1,6 @@
 # gastar-app-landing
 
-Static landing page for Gastar (https://gastar.app): one `index.html` plus images and fonts, served by nginx from a Docker image. It links to the app at https://web.gastar.app.
+Static site for Gastar (https://gastar.app): the home page, the privacy policy and the terms, served by nginx from a Docker image. It links to the app at https://web.gastar.app.
 
 ## Documentation
 
@@ -10,7 +10,8 @@ Static landing page for Gastar (https://gastar.app): one `index.html` plus image
 
 ## Stack
 
-- Plain HTML and CSS in `index.html`, no framework and no client build step.
+- Plain HTML pages (`index.html`, `privacidad/index.html`, `terminos/index.html`) with one stylesheet (`assets/site.css`) and one optional script (`assets/site.js`); no framework and no build step.
+- The nav and footer live once in `partials/` and every page pulls them in with an nginx SSI include, so they only render through nginx, never from a file opened directly.
 - `nginx:alpine` image pinned by digest (`Dockerfile`), site config in `nginx.conf`.
 - Tooling only (never shipped in the image): pnpm, Prettier, ESLint with typescript-eslint, TypeScript, Playwright, husky + lint-staged.
 
@@ -19,6 +20,7 @@ Static landing page for Gastar (https://gastar.app): one `index.html` plus image
 - Single-environment exception: this repo has only `main` and the `production` environment, no `develop` branch and no dev environment. Feature branches merge into `main` with squash; every merge to `main` deploys production. The shared workflow files stay byte-identical to the other app repos; their `develop` paths simply never fire, and `develop-only` passes with a notice.
 - Files copied from infra's `standards/apps/` (`.github/**`, `.husky/pre-commit`, `.lintstagedrc.json`, `.gitattributes`, `.npmrc`, `docs/WORKFLOW.md`) are never edited here; change the template in infra and copy it to every app repo.
 - The `Dockerfile` COPYs an explicit file list: a new site asset must be added there, and the e2e asset check fails until it is.
+- Shared markup goes in `partials/`, never copied into each page.
 - `/health` returns `{"status":"ok","sha":"<commit>"}`, written at build time from the `GIT_SHA` build arg; the deploy waits on it. Keep it.
 - Public repo: the repository is public on purpose; never commit secrets, `.env*` (except examples), user data or non-public infra hostnames/IPs, and never file vulnerabilities as public issues (`docs/deployment.md`).
 - User-facing copy in Spanish (es-AR). Code, comments, commits and docs in English.

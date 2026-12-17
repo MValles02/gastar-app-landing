@@ -34,34 +34,12 @@
   </head>
   <body>
     <a class="skip" href="#main">Ir al contenido</a>
-    <header class="nav">
-      <div class="container nav__bar">
-        <a class="mark" href="/" aria-label="Gastar, inicio">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <rect width="28" height="28" rx="8" fill="currentColor" />
-            <path
-              d="M8 11h12M8 17h12"
-              stroke="var(--color-on-forest)"
-              stroke-width="2"
-              stroke-linecap="round"
-              fill="none"
-            />
-          </svg>
-          Gastar
-        </a>
-        <div class="nav__actions">
-          <a class="nav__link" href="https://web.gastar.app/login">Ingresar</a>
-          <a class="btn btn--sm" href="https://web.gastar.app/signup"
-            >Crear cuenta</a
-          >
-        </div>
-      </div>
-    </header>
+    <!--# include file="/partials/nav.html" -->
 
     <main id="main" class="container legal">
       <article>
         <h1>Política de privacidad</h1>
-        <p class="meta">Última actualización: 17 de noviembre de 2026</p>
+        <p class="meta">Última actualización: 17 de diciembre de 2026</p>
 
         <h2>1. Quién es responsable</h2>
         <p>
@@ -90,19 +68,21 @@
         <p>
           Si vinculás Gmail (opcional, desde Perfil → Vinculaciones), nos das
           permiso de solo lectura sobre tu casilla para importar las alertas de
-          compra con tarjeta Visa que te envía Visa:
+          compra de tarjetas Visa, que envía Visa, y Mastercard de Banco
+          Galicia, que envía Galicia:
         </p>
         <ul>
           <li>
-            Solo buscamos los emails de alertas de compra de Visa, y solo los
-            procesamos si su firma digital confirma que los envió Visa. No
-            leemos el resto de tus emails.
+            Solo buscamos esas alertas, y solo las procesamos si su firma
+            digital confirma que las envió Visa o Galicia. No leemos el resto de
+            tus emails.
           </li>
           <li>
             De cada alerta guardamos únicamente los datos de la compra: los
             últimos 4 dígitos de la tarjeta, el comercio, el país, la moneda, el
-            monto, el tipo de operación, la fecha y el identificador del email
-            en Gmail. Nunca guardamos el texto del email ni sus adjuntos.
+            monto, el tipo de operación, la cantidad de cuotas si la alerta la
+            indica, la fecha y el identificador del email en Gmail. Nunca
+            guardamos el texto del email ni sus adjuntos.
           </li>
           <li>
             Guardamos el email de la cuenta de Google vinculada y los tokens de
@@ -138,8 +118,41 @@
           (navegador y dispositivo).
         </p>
         <p>
-          Hoy Gastar no se conecta a Mercado Pago ni a bancos para tu cuenta. Si
-          eso cambia, vamos a actualizar esta política antes de habilitarlo.
+          Si vinculás Mercado Pago (opcional, desde Perfil → Vinculaciones), nos
+          das acceso a tu cuenta para importar tus movimientos:
+        </p>
+        <ul>
+          <li>
+            Leemos tus pagos y cobros, y el reporte de dinero liberado de
+            Mercado Pago (retiros, transferencias y rendimientos). Para eso
+            configura ese reporte en tu cuenta (le agrega las columnas que
+            necesita y deja de enviarlo por email) y lo pide una vez por día.
+            Gastar nunca hace pagos ni transferencias con tu cuenta.
+          </li>
+          <li>
+            De cada movimiento guardamos la fecha, el monto, el tipo de
+            operación, la descripción o el comercio, su identificador en Mercado
+            Pago y, en un pago entre personas, el identificador y el apodo en
+            Mercado Pago de la otra persona.
+          </li>
+          <li>
+            Guardamos tu identificador de usuario de Mercado Pago y los tokens
+            de acceso, cifrados, para revisar nuevos movimientos periódicamente.
+          </li>
+        </ul>
+        <p>
+          Si subís un resumen de tarjeta de Banco Galicia (un PDF, desde Perfil
+          → Vinculaciones), lo leemos en memoria y nunca guardamos el archivo.
+          De cada consumo guardamos la fecha, el comercio, el monto, la cuota y
+          el número de comprobante; del resumen, solo su fecha de cierre y un
+          código derivado de su número, para no importarlo dos veces. Gastar no
+          se conecta a tu banco.
+        </p>
+        <p>
+          Lo importado queda pendiente hasta que lo aprobás en la app. Si elegís
+          "Recordar", guardamos esa elección (el comercio o la persona, y la
+          categoría o cuenta que elegiste) para sugerirla y aprobar solos los
+          próximos movimientos iguales.
         </p>
 
         <h2>3. Para qué los usamos</h2>
@@ -155,9 +168,9 @@
             registrarse con un email que ya tiene cuenta.
           </li>
           <li>
-            Si vinculaste Gmail: para convertir tus alertas de compra de Visa en
-            movimientos que revisás y aprobás en la app. Los datos de Gmail se
-            usan solo para eso.
+            Si vinculaste Mercado Pago o Gmail, o subís resúmenes de Galicia:
+            para convertir esos datos en movimientos que revisás y aprobás en la
+            app. Se usan solo para eso.
           </li>
         </ul>
         <p>
@@ -196,6 +209,10 @@
             lo pidas, que haga falta por seguridad o que lo exija la ley.
           </li>
           <li>
+            Mercado Pago, solo si lo vinculás: te autenticás en Mercado Pago y
+            Mercado Pago nos devuelve los datos indicados en el punto 2.
+          </li>
+          <li>
             Autoridades, cuando una norma o una orden judicial válida nos lo
             exija.
           </li>
@@ -216,6 +233,10 @@
             Cookies de preferencias: tema, moneda preferida y última cuenta
             usada. Duran un año.
           </li>
+          <li>
+            Una cookie temporal mientras vinculás Mercado Pago o Gmail, que dura
+            10 minutos.
+          </li>
         </ul>
         <p>
           Estas cookies son httpOnly, SameSite=Lax y Secure en producción.
@@ -223,9 +244,8 @@
           app para que pueda cargar sin conexión.
         </p>
         <p>
-          Esta página (gastar.app) no usa cookies. Solo guarda el tema que
-          elegís (Claro, Oscuro o Sistema) en el almacenamiento local de tu
-          navegador, con la clave gastar-theme.
+          Esta página (gastar.app) no usa cookies ni guarda datos en tu
+          navegador; su tema sigue el de tu dispositivo.
         </p>
 
         <h2>6. Dónde se guardan y transferencias internacionales</h2>
@@ -251,16 +271,17 @@
         <ul>
           <li>Tus datos se conservan mientras tu cuenta esté activa.</li>
           <li>
-            Podés eliminar tu cuenta cuando quieras desde la app ("Eliminar
-            cuenta", con tu contraseña, o volviendo a entrar con Google si no
+            Podés eliminar tu cuenta cuando quieras desde la app ("Darme de
+            baja", con tu contraseña, o volviendo a entrar con Google si no
             tenés contraseña, y una confirmación). Se borran de inmediato y de
             forma permanente la cuenta y todos sus datos. No se puede deshacer.
           </li>
           <li>
-            Podés desvincular Gmail cuando quieras desde la app, o quitarle el
-            acceso a Gastar desde tu cuenta de Google. Al desvincular revocamos
-            el permiso en Google y borramos los tokens; los movimientos que ya
-            importaste quedan en tu cuenta hasta que los borres.
+            Podés desvincular Mercado Pago o Gmail cuando quieras desde la app,
+            y a Gmail también quitarle el acceso a Gastar desde tu cuenta de
+            Google. Al desvincular borramos los tokens (en Gmail, además,
+            revocamos el permiso en Google); los movimientos que ya importaste
+            quedan en tu cuenta hasta que los borres.
           </li>
           <li>
             Copias de seguridad: Sí. La base de datos se respalda cada hora (se
@@ -318,8 +339,7 @@
         <p>
           Si cambiamos esta política, publicamos la versión nueva en esta página
           y actualizamos la fecha de última actualización. Si el cambio es
-          importante, como habilitar una conexión con Mercado Pago o con bancos,
-          lo actualizamos antes de que entre en funcionamiento.
+          importante, la actualizamos antes de que entre en funcionamiento.
         </p>
 
         <h2>12. Contacto</h2>
@@ -330,19 +350,6 @@
       </article>
     </main>
 
-    <footer class="foot">
-      <div class="container foot__grid">
-        <div class="foot__brand">
-          <a class="mark" href="/" aria-label="Gastar, inicio">Gastar</a>
-          <p class="muted">Un libro de cuentas privado para Argentina.</p>
-        </div>
-        <ul class="foot__links">
-          <li><a href="/privacidad/">Privacidad</a></li>
-          <li><a href="/terminos/">Términos</a></li>
-          <li><a href="mailto:soporte@gastar.app">Soporte</a></li>
-          <li><a href="https://web.gastar.app/login">Ingresar</a></li>
-        </ul>
-      </div>
-    </footer>
+    <!--# include file="/partials/footer.html" -->
   </body>
 </html>
