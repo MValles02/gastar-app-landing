@@ -17,8 +17,10 @@ This is the single-environment app repo: there is no `develop` branch and no dev
 | Environment `production` secret | `DOKPLOY_WEBHOOK_URL`                            | Dokploy deploy webhook of the landing app                                                       |
 | Environment `production` secret | `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET` | Cloudflare Access service token `gastar-app-landing-deploy` (see infra `docs/access-tokens.md`) |
 | Repository variable             | `HEALTH_URL`                                     | `https://gastar.app/health`                                                                     |
+| Repository secret               | `RESEND_API_KEY`, `ALERT_TO`                     | Resend sending key and alert recipient, for `alert.yml` ([WORKFLOW.md](WORKFLOW.md#alerts))     |
+| Repository variable             | `ALERT_FROM`                                     | Alert sender, on a domain verified in Resend                                                    |
 
-No secrets at repository level. `BUILD_ARGS` is not used: the image only takes `GIT_SHA`, which the workflow always passes.
+Until the alert secrets and variable exist, the alert job fails instead of sending. `BUILD_ARGS` is not used: the image only takes `GIT_SHA`, which the workflow always passes.
 
 ## Public repository
 
