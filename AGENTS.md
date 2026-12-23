@@ -18,6 +18,7 @@ Static site for Gastar (https://gastar.app): the home page, the privacy policy a
 ## Rules
 
 - Single-environment exception: this repo has only `main` and the `production` environment, no `develop` branch and no dev environment. Feature branches merge into `main` with squash; every merge to `main` deploys production. The shared workflow files stay byte-identical to the other app repos; their `develop` paths simply never fire, and `develop-only` passes with a notice.
+- Auto-merge: a non-draft PR squash-merges itself once its checks are green, so opening one publishes to production. Open it as a draft when the user has to review it or something is still pending.
 - Files copied from infra's `standards/apps/` (`.github/**`, `.husky/pre-commit`, `.lintstagedrc.json`, `.gitattributes`, `.npmrc`, `docs/WORKFLOW.md`) are never edited here; change the template in infra and copy it to every app repo.
 - The `Dockerfile` COPYs an explicit file list: a new site asset must be added there, and the e2e asset check fails until it is.
 - Shared markup goes in `partials/`, never copied into each page.
