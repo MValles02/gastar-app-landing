@@ -1,7 +1,6 @@
 pnpm-lock.yaml
-skills-lock.json
 
-# Vendored third-party skill (Hallmark)
+# Local Claude Code config
 /.claude/
 
 # Canonical standards files: copied byte-for-byte from infra/standards/apps and
